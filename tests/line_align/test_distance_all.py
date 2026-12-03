@@ -1,6 +1,6 @@
 import unittest
 
-from llama.line_align.levenshtein import Distance, levenshtein_all
+from llama.line_align.align_lib.levenshtein import Distance, levenshtein_all
 
 
 class TestDistanceAll(unittest.TestCase):

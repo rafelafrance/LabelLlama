@@ -1,7 +1,7 @@
 import unittest
 
-from llama.line_align import char_sub_matrix
-from llama.line_align.align import LineAlign
+from llama.line_align.align_lib import char_sub_matrix
+from llama.line_align.align_lib.align import LineAlign
 
 
 class TestAlign(unittest.TestCase):

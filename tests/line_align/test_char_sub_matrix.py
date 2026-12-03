@@ -10,7 +10,7 @@ from unittest import mock
 
 import numpy as np
 
-from llama.line_align import char_sub_matrix
+from llama.line_align.align_lib import char_sub_matrix
 
 
 class TestCharSubMatrix(unittest.TestCase):
