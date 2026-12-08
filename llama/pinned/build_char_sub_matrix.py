@@ -14,13 +14,15 @@ so it is safe to run this repeatedly:
     build_char_sub_matrix.py                      # the default character set
     build_char_sub_matrix.py --chars "ÆØ♂"        # add a few characters
     build_char_sub_matrix.py --add-font my.ttf    # rescore everything in a new font
+
+WARNING: This module is very inefficient and needs a rewrite.
 """
 
 import argparse
 import logging
 import textwrap
 
-from llama.line_align import char_sub_matrix as matrix
+from llama.line_align.align_lib import char_sub_matrix as matrix
 from llama.pylib import log
 
 

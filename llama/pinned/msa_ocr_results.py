@@ -10,8 +10,8 @@ from pathlib import Path
 import pandas as pd
 from tqdm import tqdm
 
-from llama.line_align import char_sub_matrix, label_builder
-from llama.line_align.align import LineAlign
+from llama.line_align.align_lib import char_sub_matrix, label_builder
+from llama.line_align.align_lib.align import LineAlign
 from llama.prompts.prompt import REQUIRED_COLUMNS
 from llama.pylib import log
 from llama.results.doc_utils import read_results_csv
@@ -21,23 +21,7 @@ from llama.results.model_status import ModelStatus
 def msa_ocr_results(args: argparse.Namespace) -> None:
     job_began = log.job_began(args.log_file, args=args)
 
-    # Normalize the list of OCR files
-    ocr_files: dict[Path, None] = {}
-    for ocr_glob in args.ocr_file:
-        matches = sorted(glob.glob(str(ocr_glob), recursive=True))
-
-        if not matches:
-            msg = f"No OCR files match the pattern: {ocr_glob}"
-            logging.error(msg)
-            log.job_elapsed(job_began)
-            raise SystemExit(1)
-
-        for match in matches:
-            path = Path(match).resolve()
-            if not path.is_file():
-                logging.warning("Not an OCR file, skipped: %s", path)
-                continue
-            ocr_files[path] = None
+    ocr_files: dict[Path, None] = get_ocr_files(args.ocr_file)
 
     # Read in the OCR results
     all_ocr = defaultdict(list)
@@ -135,6 +119,25 @@ def msa_ocr_results(args: argparse.Namespace) -> None:
     df.to_csv(args.consensus_file, index=False)
 
     log.job_elapsed(job_began)
+
+
+def get_ocr_files(ocr_file: Path) -> dict[Path, None]:
+    # Normalize the list of OCR files
+    ocr_files: dict[Path, None] = {}
+    for ocr_glob in ocr_file:
+        matches = sorted(glob.glob(str(ocr_glob), recursive=True))
+
+        if not matches:
+            msg = f"No OCR files match the pattern: {ocr_glob}"
+            logging.error(msg)
+            raise SystemExit(1)
+
+        for match in matches:
+            path = Path(match).resolve()
+            if not path.is_file():
+                logging.warning("Not an OCR file, skipped: %s", path)
+                continue
+            ocr_files[path] = None
 
 
 def parse_args(args: list[str] | None = None) -> argparse.Namespace:

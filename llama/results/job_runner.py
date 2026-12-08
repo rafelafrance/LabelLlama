@@ -32,11 +32,7 @@ if TYPE_CHECKING:
 
     from llama.prompts.prompt import Prompt
 
-# The image jobs share this: --image-dir is a single directory on purpose, so a
-# tree of labels silently yields nothing.
-NO_IMAGES_FOUND = (
-    "No images found. --image-dir is not recursive; try --image-glob 'dir/**/*.jpg'"
-)
+NO_IMAGES_FOUND = "No images found."
 
 MIN_TEXT_LEN = 32
 

@@ -6,11 +6,10 @@ import textwrap
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from dotenv import load_dotenv
 from requests.exceptions import RequestException
 
 from llama.prompts.prompt import Prompt, Thinking
-from llama.pylib import fix_ocr, image_util, log
+from llama.pylib import fix_ocr, image_util, log, put_env
 from llama.results.job_runner import NO_IMAGES_FOUND, run_jobs
 from llama.results.model_status import ModelStatus
 from llama.results.ocr_docs import OcrDocs
@@ -241,6 +240,6 @@ def parse_args(args: list[str] | None = None) -> argparse.Namespace:
 
 
 if __name__ == "__main__":
-    load_dotenv()
+    put_env.load()
     ARGS = parse_args()
     ocr_images(ARGS)
