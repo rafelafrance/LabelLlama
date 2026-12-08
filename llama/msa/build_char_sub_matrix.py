@@ -22,7 +22,7 @@ import argparse
 import logging
 import textwrap
 
-from llama.pinned.pinned_lib import char_sub_matrix as matrix
+from llama.msa.lib import char_sub_matrix as matrix
 from llama.pylib import log
 
 

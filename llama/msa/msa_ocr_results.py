@@ -10,8 +10,8 @@ from pathlib import Path
 import pandas as pd
 from tqdm import tqdm
 
-from llama.pinned.pinned_lib import char_sub_matrix, label_builder
-from llama.pinned.pinned_lib.align import LineAlign
+from llama.msa.lib import char_sub_matrix, label_builder
+from llama.msa.lib.align import LineAlign
 from llama.prompts.prompt import REQUIRED_COLUMNS
 from llama.pylib import log
 from llama.results.doc_utils import read_results_csv

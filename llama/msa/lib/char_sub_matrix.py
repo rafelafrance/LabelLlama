@@ -42,7 +42,7 @@ import numpy.typing as npt
 from PIL import Image, ImageDraw, ImageFont
 from tqdm import tqdm
 
-from llama.pinned.pinned_lib_lib.align import GAP_CHAR
+from llama.msa.lib.align import GAP_CHAR
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
