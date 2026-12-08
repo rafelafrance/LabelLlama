@@ -2,8 +2,8 @@ import unicodedata
 from collections import Counter
 from copy import copy
 
-from llama.line_align.align_lib.align import GAP_CHAR
-from llama.line_align.align_lib.levenshtein import levenshtein_all
+from llama.pinned.pinned_lib.align import GAP_CHAR
+from llama.pinned.pinned_lib.levenshtein import levenshtein_all
 
 MIN_LEN = 2
 
