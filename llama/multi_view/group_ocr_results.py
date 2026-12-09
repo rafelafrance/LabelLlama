@@ -67,7 +67,7 @@ def parse_args(args: list[str] | None = None) -> argparse.Namespace:
         allow_abbrev=True,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description=textwrap.dedent(
-            """Group images of the same specimen.""",
+            """Group OCR results of the same specimen.""",
         ),
     )
     arg_parser.add_argument(
