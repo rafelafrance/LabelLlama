@@ -1,11 +1,12 @@
 #!/bin/bash
 
-data_dir=data/diode/ode_imaging_260805
+data_dir=data/diode/fsca
+image_dir=data/diode/fsca/20261022
 
 export TRITON_DEFAULT_FP_FUSION=1
 
 uv run llama/pipelines/ocr_images.py \
-    --image-glob "$data_dir"/images/"*_card.*" \
+    --image-glob "$image_dir"/"*_card.*" \
     --ocr-file "$data_dir"/ocr_images_junk.csv \
     --prompt-md prompts/ocr_v2.md \
     --model-id Qwen/Qwen3.5-4B \

@@ -29,6 +29,7 @@ hipergator:
 	uv venv
 	source .venv/bin/activate
 	uv add torch torchvision transformers accelerate flash-linear-attention causal-conv1d
+	uv add llvm
 
 hipergator_once:
 	mv ~/.cache /blue/guralnick/rafe.lafrance/.cache

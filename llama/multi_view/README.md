@@ -1,4 +1,6 @@
-# Prompt 1
+# Multi-view label reconstruction with fragment fusion
+
+## Prompt 1
 
 I have several images of a museum insect specimen that is pinned with the labels on the same pin. The images are taken from several angles because the specimen will obscure some labels depending on the angle of the picture. What I want to do is to find the true text of the labels using some method to either pick the best image text or assemble the images into a single best text using several or all of the images. What strategy would you recommend? You may ask questions for clarification.
 
@@ -104,11 +106,11 @@ If you later want this as a reusable Lemonade recipe/prompt set (VLM prompts for
 
 ---
 
-# Prompt 2
+## Prompt 2
 
 Sometimes the labels are all on the same pin and they overlap, will that be a problem?
 
-# Reply
+## Reply
 
 Yes, that's a genuinely harder case than specimen occlusion, and it's worth being upfront about the physics of it: if two opaque paper labels are stacked on the same pin, the hidden portions are **not recoverable from any angle** — no amount of OCR cleverness fixes information that was never photographed. But multi-angle shooting still helps a lot, and there are specific tactics:
 
@@ -139,3 +141,27 @@ Gently fanning the labels (or removing the pin and photographing labels flat, on
 
 ## Bottom line
 Overlap doesn't break the pipeline, but it changes the success criterion: instead of "find the image where the label is fully visible," it becomes "collect every legible fragment from every angle and splice them, then flag what remains unrecoverable." The images you already have may still be enough — the fan-out-angle tip (#1) is the only one that requires new photography, and it's optional.
+
+---
+
+mildly curious, what would you call this approach?
+
+Fun question. It doesn't have a single standard name, but it's a recognizable pattern in the literature, and it goes by a few names depending on which community you ask:
+
+**Descriptive names:**
+- **Multi-view ensemble OCR** — the most literal description: multiple views of the same object, combined with voting/merge logic.
+- **Partial-view document reconstruction** — emphasizes that you're assembling a whole from fragments no single view captured.
+- **Cross-angle consensus transcription** — if you want to emphasize the majority-voting adjudication step.
+
+**Names from related fields:**
+- In the document-imaging world, the closest established term is **rectification and fusion** — the deskew/perspective-correction step is literally "rectification," and the merge is "fusion." So "rectify-then-fuse" captures Steps 1 and 4 neatly.
+- In multi-OCR-engine pipelines, what we did in Step 2 is called **OCR hypothesis combination** or **classifier/recognizer fusion** — running multiple engines and arbitrating between their outputs is a classic pattern (it predates VLMs; Tesseract + CRNN ensembling worked this way in the 2010s).
+- The `[?]`-and-verify pattern in Steps 2 and 5 is essentially **uncertainty-aware transcription with targeted re-reading** — the "ask again only about the uncertain spans" trick shows up in VLM literature as *selective* or *cascade* inference.
+
+**If I had to coin one name for the whole thing**, I'd call it:
+
+> **Multi-view label reconstruction with fragment fusion** — or for short, **"MV-LRF"**.
+
+It captures the three things that make it distinct from plain OCR: (1) multiple views of the same physical object, (2) fragments merged rather than whole-texts voted on, and (3) explicit uncertainty instead of forced guessing.
+
+If you ever write this up as a recipe or a blog post, "multi-view ensemble OCR with fragment fusion" would be the most searchable phrasing — those are terms people actually use when describing similar setups for historical documents, herbarium sheets, and coin inscriptions (numismatics has a surprisingly similar problem: worn coins photographed from multiple angles).
