@@ -8,8 +8,8 @@ nvidia:
 	uv venv
 	source .venv/bin/activate
 	uv sync
-	uv add torch torchvision
-	uv add vllm
+	uv pip install torch torchvision
+	uv pip install vllm
 
 rocm:
 	uv venv
@@ -20,8 +20,8 @@ rocm:
 hipergator:
 	uv venv
 	source .venv/bin/activate
-	uv add torch torchvision transformers
-	uv add llvm
+	uv pip install torch torchvision
+	uv pip install llvm
 
 hipergator_once:
 	mv ~/.cache /blue/guralnick/rafe.lafrance/.cache
