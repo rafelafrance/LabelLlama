@@ -15,7 +15,8 @@ rocm:
 	uv venv
 	source .venv/bin/activate
 	uv sync
-	uv pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm7.14
+	uv pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm10.0
+	uv pip install vllm
 
 hipergator:
 	uv venv
