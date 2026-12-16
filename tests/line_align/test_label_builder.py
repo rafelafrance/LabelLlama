@@ -1,7 +1,7 @@
 import unittest
 
-from llama.line_align.align_lib.align import GAP_CHAR
-from llama.line_align.align_lib.label_builder import find_consensus
+from llama.multi_view.lib.align import GAP_CHAR
+from llama.multi_view.lib.label_builder import find_consensus
 
 
 class TestLabelBuilder(unittest.TestCase):
