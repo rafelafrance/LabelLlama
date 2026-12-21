@@ -20,15 +20,15 @@ pwd
 
 module purge
 module load conda cuda
-cd /blue/guralnick/rafe.lafrance/LabelLlama
+cd /blue/"$GROUP"/"$USER"/LabelLlama
 
 source /home/rafe.lafrance/hf
 
-conda activate llama
+conda activate llm-env
 
-uv run /blue/guralnick/rafe.lafrance/LabelLlama/llama/pipelines/ocr_images.py \
-    --image-glob '/blue/guralnick/share/diode/fsca_001/**/*' \
-    --ocr-file /blue/guralnick/rafe.lafrance/LabelLlama/data/diode/ocr_images_fsca_001.csv \
+uv run /blue/"$GROUP"/"$USER"/LabelLlama/llama/pipelines/ocr_images.py \
+    --image-glob /blue/"$GROUP"/share/diode/fsca_001/'**/*' \
+    --ocr-file /blue/"$GROUP"/"$USER"/LabelLlama/data/diode/ocr_images_fsca_001.csv \
     --prompt-md prompts/ocr_v2.md \
     --model-id Qwen/Qwen3-VL-32B-Instruct \
     --max-tokens 2048 \

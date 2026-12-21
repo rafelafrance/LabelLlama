@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#SBATCH --job-name=ocr_images_fsca_001
+#SBATCH --job-name=ocr_images
 
 #SBATCH --mail-user=rafe.lafrance@ufl.edu
 #SBATCH --mail-type=ALL
@@ -10,29 +10,41 @@
 
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64gb
-#SBATCH --time=08:00:00
+#SBATCH --time=00:04:00
 #SBATCH --partition=hpg-rtx6000
 #SBATCH --gres=gpu:1
 
-date
-hostname
-pwd
+echo "Starting vLLM server for OCR on $(hostname)"
+echo "Job ID: $SLURM_JOB_ID"
+echo "GPU: $CUDA_VISIBLE_DEVICES"
 
 module purge
-module load conda cuda
+module load conda
+module load cuda/11.8
 
-cd /blue/guralnick/rafe.lafrance/LabelLlama
+conda activate llm-env
 
-source /home/rafe.lafrance/hf
+cd /blue/"$GROUP"/"$USER"/LabelLlama
 
-conda activate llama
+export TRANSFORMERS_CACHE=/blue/"$GROUP"/"$USER"/LabelLlama/data/models
+export HF_HOME=/blue/"$GROUP"/"$USER"/LabelLlama/data/models
 
-uv run /blue/guralnick/rafe.lafrance/LabelLlama/llama/pipelines/ocr_images.py \
-    --image-glob '/blue/guralnick/share/diode/fsca_001/**/*' \
-    --ocr-file /blue/guralnick/rafe.lafrance/LabelLlama/data/diode/ocr_images_fsca_001.csv \
-    --prompt-md prompts/ocr_v2.md \
-    --model-id Qwen/Qwen3-VL-32B-Instruct \
-    --max-tokens 2048 \
-    --threads 4
+source /home/$USER/hf
 
-date
+NODE_IP=$(hostname -i | awk '{print $1}')
+echo "Server will be at: http://${NODE_IP}:8000"
+echo "Create SSH tunnel"
+echo "ssh -L 8000:${NODE_IP}:8000 $USER@hgp.rc.ufl.edu"
+
+# Start vLLM server
+python -m vllm.entrypoints.openai.api_server \
+    --model mistralai/Mixtral-8x7B-Instruct-v0.1 \
+    --host 0.0.0.0 \
+    --port 8000 \
+    --tensor-parallel-size 4 \
+    --dtype auto \
+    --max-model-len 8192 \
+    --gpu-memory-utilization 0.9 \
+    --trust-remote-code
+
+echo "Server done: $(date)"
