@@ -10,7 +10,7 @@
 
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64gb
-#SBATCH --time=00:01:00
+#SBATCH --time=24:00:00
 #SBATCH --partition=hpg-rtx6000
 #SBATCH --gres=gpu:1
 
@@ -38,9 +38,7 @@ echo "Create SSH tunnel"
 echo "ssh -L 8000:${NODE_IP}:8000 $USER@hgp.rc.ufl.edu"
 echo "==================================================="
 
-# Start vLLM server
-vllm server \
-    --model mistralai/Mixtral-8x7B-Instruct-v0.1 \
+vllm serve Qwen/Qwen3-VL-32B-Instruct \
     --host 0.0.0.0 \
     --port 8000 \
     --tensor-parallel-size 1 \
