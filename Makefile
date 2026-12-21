@@ -31,6 +31,6 @@ hipergator_once:
 	ln -s /blue/guralnick/rafe.lafrance/.cache ~/.cache
 
 clean:
-	rm -rf .venv
-	rm -rf build
+	rm -rfv .venv
+	rm -rfv build
 	find -iname "*.pyc" -delete
