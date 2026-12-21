@@ -22,8 +22,9 @@ rocm:
 hipergator:
 	uv venv
 	source .venv/bin/activate
+	uv sync
 	uv pip install torch torchvision
-	# uv pip install llvm
+	# uv pip install vllm
 
 hipergator_once:
 	mv ~/.cache /blue/guralnick/rafe.lafrance/.cache
