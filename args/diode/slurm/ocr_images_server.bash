@@ -37,12 +37,11 @@ echo "Create SSH tunnel"
 echo "ssh -L 8000:${NODE_IP}:8000 $USER@hpg.rc.ufl.edu"
 echo "==================================================="
 
-vllm serve Qwen/Qwen3-VL-32B-Instruct-FP8 \
+vllm serve Qwen/Qwen3-VL-8B-Instruct-FP8 \
     --host 0.0.0.0 \
     --port 8000 \
     --tensor-parallel-size 2 \
-    --gpu-memory-utilization 0.8 \
-    --max-model-len 8192 \
-    --enforce-eager
+    --gpu-memory-utilization 0.85 \
+    --max-model-len 16384
 
 echo "Server done: $(date)"
