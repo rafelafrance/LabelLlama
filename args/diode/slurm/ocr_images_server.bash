@@ -10,7 +10,7 @@
 
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64gb
-#SBATCH --time=24:00:00
+#SBATCH --time=24:01:00
 #SBATCH --partition=hpg-rtx6000
 #SBATCH --gres=gpu:1
 
@@ -35,7 +35,7 @@ NODE_IP=$(hostname -i | awk '{print $1}')
 echo "==================================================="
 echo "Server will be at: http://${NODE_IP}:8000"
 echo "Create SSH tunnel"
-echo "ssh -L 8000:${NODE_IP}:8000 $USER@hgp.rc.ufl.edu"
+echo "ssh -L 8000:${NODE_IP}:8000 $USER@hpg.rc.ufl.edu"
 echo "==================================================="
 
 vllm serve Qwen/Qwen3-VL-32B-Instruct \
@@ -45,6 +45,7 @@ vllm serve Qwen/Qwen3-VL-32B-Instruct \
     --dtype auto \
     --max-model-len 8192 \
     --gpu-memory-utilization 0.9 \
+    --limit-mm-per-prompt image=1 \
     --trust-remote-code
 
 echo "Server done: $(date)"
