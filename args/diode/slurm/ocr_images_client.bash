@@ -22,7 +22,7 @@ cd /blue/"$GROUP"/"$USER"/LabelLlama
 
 conda activate llm-env
 
-export NODE=172.16.134.103
+export NODE=172.16.134.59
 ssh -L 8000:"$NODE":8000 "$USER"@hpg.rc.ufl.edu
 
 uv run /blue/"$GROUP"/"$USER"/LabelLlama/llama/ocr_images.py \
