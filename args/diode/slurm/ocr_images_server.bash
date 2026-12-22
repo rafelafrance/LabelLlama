@@ -11,8 +11,8 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64gb
 #SBATCH --time=8:00:00
-#SBATCH --partition=hpg-rtx6000
-#SBATCH --gres=gpu:1
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:2
 
 echo "Starting vLLM server for OCR on $(hostname)"
 echo "Job ID: $SLURM_JOB_ID"
@@ -41,7 +41,7 @@ echo "==================================================="
 vllm serve Qwen/Qwen3-VL-32B-Instruct \
     --host 0.0.0.0 \
     --port 8000 \
-    --tensor-parallel-size 1 \
+    --tensor-parallel-size 2 \
     --dtype auto \
     --max-model-len 8192 \
     --gpu-memory-utilization 0.9 \

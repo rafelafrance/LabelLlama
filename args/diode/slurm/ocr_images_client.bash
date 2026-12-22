@@ -22,12 +22,16 @@ cd /blue/"$GROUP"/"$USER"/LabelLlama
 
 conda activate llm-env
 
+export NODE=172.16.135.20
+ssh -L 8000:"$NODE":8000 "$USER"@hpg.rc.ufl.edu
+
 uv run /blue/"$GROUP"/"$USER"/LabelLlama/llama/ocr_images.py \
-    --image-glob /blue/"$GROUP"/share/diode/fsca_001/'**/*' \
-    --ocr-file /blue/"$GROUP"/"$USER"/LabelLlama/data/diode/ocr_images_fsca_001.csv \
-    --prompt-md prompts/ocr_v2.md \
-    --model-id Qwen/Qwen3-VL-32B-Instruct \
-    --max-tokens 2048 \
-    --threads 4
+  --image-glob /blue/"$GROUP"/share/diode/fsca_001/'**/*' \
+  --ocr-file /blue/"$GROUP"/"$USER"/LabelLlama/data/diode/ocr_images_fsca_001.csv \
+  --model-id Qwen/Qwen3-VL-32B-Instruct \
+  --max-tokens 2048 \
+  --prompt-md prompts/ocr_v2.md \
+  --threads 4 \
+  --api-host http://localhost:8000/v1
 
 date
