@@ -11,7 +11,6 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64gb
 #SBATCH --time=8:00:00
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:2
 
 echo "Starting vLLM server for OCR on $(hostname)"
@@ -45,7 +44,6 @@ vllm serve Qwen/Qwen3-VL-32B-Instruct \
     --dtype auto \
     --max-model-len 8192 \
     --gpu-memory-utilization 0.9 \
-    --limit-mm-per-prompt image=1 \
     --trust-remote-code
 
 echo "Server done: $(date)"
