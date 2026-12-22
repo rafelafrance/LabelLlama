@@ -11,8 +11,6 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64gb
 #SBATCH --time=08:00:00
-#SBATCH --partition=hpg-rtx6000
-#SBATCH --gres=gpu:1
 
 date
 hostname
@@ -22,11 +20,9 @@ module purge
 module load conda cuda
 cd /blue/"$GROUP"/"$USER"/LabelLlama
 
-source /home/rafe.lafrance/hf
-
 conda activate llm-env
 
-uv run /blue/"$GROUP"/"$USER"/LabelLlama/llama/pipelines/ocr_images.py \
+uv run /blue/"$GROUP"/"$USER"/LabelLlama/llama/ocr_images.py \
     --image-glob /blue/"$GROUP"/share/diode/fsca_001/'**/*' \
     --ocr-file /blue/"$GROUP"/"$USER"/LabelLlama/data/diode/ocr_images_fsca_001.csv \
     --prompt-md prompts/ocr_v2.md \
