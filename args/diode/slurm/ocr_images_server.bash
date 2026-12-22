@@ -41,8 +41,9 @@ vllm serve Qwen/Qwen3-VL-32B-Instruct \
     --host 0.0.0.0 \
     --port 8000 \
     --tensor-parallel-size 2 \
-    --gpu-memory-utilization 0.80 \
+    --gpu-memory-utilization 0.72 \
     --max-model-len 8192 \
-    --enforce-eager
+    --enforce-eager \
+    --limit-mm-per-prompt image=1
 
 echo "Server done: $(date)"
