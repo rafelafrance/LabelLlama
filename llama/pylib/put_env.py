@@ -1,7 +1,7 @@
 """
-Load env varables my home dir.
+Load env variables my home dir.
 
-This is a _very_ primitive way of loading environment varables. It probably only works
+This is a _very_ primitive way of loading environment variables. It probably only works
 on Linux and definitely does not cover all possible cases. I just want to put a few
 variables into the environment without using a local .env file.
 """
